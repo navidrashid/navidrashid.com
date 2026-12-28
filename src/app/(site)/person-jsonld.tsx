@@ -9,9 +9,9 @@ export function PersonJsonLd() {
     name: site.name,
     url: site.url,
     image: `${site.url}/images/portraits/portrait-smile.jpg`,
-    jobTitle: "Entrepreneur & Real Estate Expert",
+    jobTitle: "Founder, Sales Leader & Tech Builder",
     description:
-      "Canadian entrepreneur and real estate expert based in Dubai. Founder of Keybox, the UAE's dedicated off-plan portal.",
+      "Canadian sales leader and tech builder based in Dubai. Founder of Keybox, the UAE's dedicated off-plan portal.",
     nationality: { "@type": "Country", name: "Canada" },
     homeLocation: {
       "@type": "Place",

@@ -16,9 +16,9 @@ const photo = (
 
 export const revamp = {
   hero: {
-    subtitle: "Founder & Real Estate Expert",
+    subtitle: "Founder. Sales leader. Tech builder.",
     /** More than one line rotates; one stays put. */
-    lines: ["Founder & Real Estate Expert"],
+    lines: ["Founder. Sales leader. Tech builder."],
   },
   about: {
     id: "about",
@@ -134,7 +134,7 @@ export const revamp = {
   },
   links: {
     title: "Navid Rashid",
-    subtitle: "Canadian Broker & Entrepreneur",
+    subtitle: "Founder. Sales leader. Tech builder.",
     items: [
       {
         name: "WhatsApp",
