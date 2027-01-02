@@ -70,7 +70,7 @@ export default function PrivacyPage() {
 
         <p className={styles.kicker}>Legal</p>
         <h1 className={styles.title}>Privacy Policy</h1>
-        <p className={styles.updated}>Last updated: September 29, 2026</p>
+        <p className={styles.updated}>Last updated: January 2, 2027</p>
 
         <p className={styles.lead}>
           This policy explains how {site.name} (“I”, “me”) collects, uses, shares and protects
@@ -324,7 +324,7 @@ export default function PrivacyPage() {
         <h2 id="links">Other websites and services</h2>
         <p>
           The Site links to services run by others, including WhatsApp and Instagram (Meta),
-          LinkedIn, YouTube (Google), Driven Properties and Vessbook. Once you leave the Site,
+          LinkedIn, YouTube (Google), Keybox, Vessbook and Pay Bill. Once you leave the Site,
           their own privacy policies apply, not this one. See{" "}
           <Ext href="https://www.whatsapp.com/legal/privacy-policy">WhatsApp</Ext>,{" "}
           <Ext href="https://privacycenter.instagram.com/policy">Instagram</Ext>,{" "}

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
+import { workSlugs } from "./(site)/work/content";
 
 /**
  * Bump a page's date by hand when its content actually changes. Deriving these
@@ -10,10 +11,11 @@ import { site } from "@/content/site";
  * URL that 404s.
  */
 const pages = [
-  { path: "", lastModified: "2026-09-30", priority: 1, live: true },
+  { path: "", lastModified: "2027-01-02", priority: 1, live: true },
   { path: "/links", lastModified: "2026-09-30", priority: 0.7, live: true },
-  { path: "/about", lastModified: "2026-09-30", priority: 0.9, live: true },
-  { path: "/developers", lastModified: "2026-09-30", priority: 0.8, live: true },
+  { path: "/about", lastModified: "2027-01-02", priority: 0.9, live: true },
+  { path: "/work", lastModified: "2027-01-02", priority: 0.9, live: true },
+  ...workSlugs.map((slug) => ({ path: `/work/${slug}`, lastModified: "2027-01-02", priority: 0.7, live: true })),
   { path: "/moving-to-dubai", lastModified: "2026-09-30", priority: 0.8, live: false },
 ] as const;
 

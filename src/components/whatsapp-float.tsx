@@ -9,14 +9,15 @@ const href = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(
 )}`;
 
 /** The floating WhatsApp button, the same one as on the market reports.
- *  The links page already leads with WhatsApp, so it skips it there. */
+ *  The links page already leads with WhatsApp, so it skips it there.
+ *  On the work pages it only floats where there's an empty margin; on smaller screens it sits below the content, so it never covers any. */
 export function WhatsAppFloat() {
   const pathname = usePathname();
   if (pathname.startsWith("/links")) return null;
 
   return (
     <a
-      className={styles.fab}
+      className={`${styles.fab} ${pathname.startsWith("/work") ? styles.parked : ""}`}
       href={href}
       target="_blank"
       rel="noreferrer"

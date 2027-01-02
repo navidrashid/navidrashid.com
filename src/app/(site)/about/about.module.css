@@ -46,8 +46,7 @@
   letter-spacing: -0.05em;
 }
 
-.h1 span,
-.title span {
+.h1 span {
   color: var(--soft);
 }
 
@@ -59,6 +58,11 @@
   align-items: center;
   /* Clears the fixed Get in touch and Menu pills at the top. */
   padding-block: clamp(5.5rem, 9vw, 7.5rem) clamp(3rem, 7vw, 6rem);
+}
+
+/* Smaller than the other big titles: this one is a full sentence or two. */
+.intro .h1 {
+  font-size: clamp(2.6rem, 4.9vw, 4.4rem);
 }
 
 .intro > * {
@@ -115,286 +119,217 @@
   object-position: 50% 8%;
 }
 
-/* Chapters */
+/* Chapters: photo on one side, words on the other, swapping down the page */
+.chapters {
+  display: grid;
+  gap: 0.85rem;
+}
+
 .chapter {
   display: grid;
-  grid-template-columns: minmax(7rem, 13rem) minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  padding-block: clamp(3.5rem, 8vw, 6.5rem);
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
-}
-
-.chapter > * {
-  min-width: 0;
-}
-
-.year {
-  position: sticky;
-  top: 5rem;
-  align-self: start;
-  margin: 0;
-  color: #c7c7cc;
-  font-size: clamp(1.9rem, 4.4vw, 3.6rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.05em;
-}
-
-.title {
-  max-width: 46rem;
-  margin: 0;
-  font-family: var(--sans);
-  font-size: clamp(2.1rem, 4.6vw, 3.9rem);
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
-}
-
-.prose {
-  display: grid;
-  gap: 1.15rem;
-  max-width: 44rem;
-  margin-top: clamp(1.5rem, 3vw, 2.25rem);
-}
-
-.prose p {
-  margin: 0;
-  color: var(--body);
-  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
-  line-height: 1.5;
-  letter-spacing: -0.015em;
-}
-
-.card {
-  border-radius: 1.75rem;
-  background: var(--card);
-}
-
-.facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: 0.75rem;
-  margin: clamp(2rem, 4vw, 3rem) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Four stats share one row on wider screens. */
-@media (min-width: 801px) {
-  .facts:has(> li:nth-child(4)) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .facts:has(> li:nth-child(4)) li {
-    padding: 1.25rem;
-  }
-
-  .facts:has(> li:nth-child(4)) .factValue {
-    font-size: clamp(1.9rem, 2.8vw, 2.7rem);
-  }
-}
-
-.facts li {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 0.6rem;
-  min-height: 10rem;
-  padding: 1.5rem;
-}
-
-.factValue {
-  margin: 0;
-  font-size: clamp(2.2rem, 3.8vw, 3.4rem);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.055em;
-}
-
-.factLabel {
-  margin: 0;
-  color: var(--soft);
-  font-size: 0.98rem;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-
-/* Photos sit in rows with equal height: each figure's width follows its ratio. */
-.media {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
-}
-
-.facts + .media,
-.prose + .media {
-  margin-top: clamp(2rem, 4vw, 3rem);
-}
-
-.figure {
-  position: relative;
-  flex: var(--ratio) 1 0;
-  aspect-ratio: var(--ratio);
-  min-width: 0;
-  margin: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   overflow: hidden;
   border-radius: 1.75rem;
   background: var(--card);
 }
 
-/* A photo on its own in a row stays compact instead of filling the column. */
-.figure:only-child {
-  flex: none;
-  width: min(100%, 28rem);
+.chapterPhoto {
+  position: relative;
+  min-height: 27rem;
+}
+
+.chapter:nth-child(even) .chapterPhoto {
+  order: 1;
 }
 
 .photo {
   object-fit: cover;
 }
 
-/* The developer side: a record of the work, not a pitch. */
-.work {
-  padding-block: clamp(2rem, 5vw, 4rem);
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+.chapterText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.75rem, 4.4vw, 4rem);
 }
 
-.workCard {
-  padding: clamp(2rem, 6vw, 5rem);
-  border-radius: 2rem;
-  background: #0a0a0a;
-  color: #f5f5f7;
-}
-
-.workKicker {
-  margin: 0 0 1.25rem;
-  color: #a1a1a6;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.workTitle {
-  max-width: 60rem;
-  margin: 0;
-  font-family: var(--sans);
-  font-size: clamp(2.6rem, 7vw, 6rem);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.05em;
-}
-
-.workTitle span {
+.label {
+  margin: 0 0 0.9rem;
   color: #6e6e73;
-}
-
-.workLead {
-  max-width: 42rem;
-  margin: clamp(1.25rem, 3vw, 2rem) 0 0;
-  color: #a1a1a6;
-  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
-  line-height: 1.4;
+  font-size: 1rem;
+  font-weight: 600;
   letter-spacing: -0.015em;
 }
 
-.workStats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.25rem, 3vw, 2.5rem);
-  margin: clamp(2.5rem, 5vw, 4rem) 0;
-  padding: clamp(1.5rem, 3vw, 2rem) 0 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+.title {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.prose {
+  max-width: 34rem;
+  margin: 1rem 0 0;
+  color: var(--body);
+  font-size: clamp(1.0625rem, 1.35vw, 1.175rem);
+  line-height: 1.48;
+  letter-spacing: -0.012em;
+}
+
+.title + .prose {
+  margin-top: 1.25rem;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem 2rem;
+  margin: 1.75rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
   list-style: none;
 }
 
-.workStats li {
-  min-width: 0;
+.facts li {
+  flex: 1 1 11rem;
 }
 
-.workValue {
-  margin: 0;
-  font-size: clamp(2rem, 3.8vw, 3.4rem);
+.facts strong,
+.facts span {
+  display: block;
+}
+
+.facts strong {
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.05em;
-  white-space: nowrap;
 }
 
-.workLabel {
-  margin: 0.6rem 0 0;
-  color: #a1a1a6;
-  font-size: 0.98rem;
-  line-height: 1.3;
-}
-
-.workPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.85rem 1.5rem;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #0a0a0a;
+.facts span {
+  margin-top: 0.4rem;
+  color: #6e6e73;
   font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-  transition: transform 0.3s var(--ease);
+  line-height: 1.35;
 }
 
-.workPill:hover {
-  color: #0a0a0a;
-  transform: scale(1.04);
+/* Now: the products */
+.building {
+  overflow: hidden;
+  padding: clamp(1.75rem, 4.4vw, 4rem);
+  border-radius: 1.75rem;
+  background: #0a0a0b;
+  color: #f5f5f7;
 }
 
-/* Right now */
-.now {
+.building .label,
+.building .prose {
+  color: #b4b4ba;
+}
+
+.building .prose {
+  max-width: 42rem;
+  margin: 1.5rem 0 1.75rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+}
+
+.buildingTitle {
+  max-width: 54rem;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(2.2rem, 5.2vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.05em;
+}
+
+.buildingTitle span {
+  color: #8e8e93;
+}
+
+.products {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.product {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #1c1c1e;
+  color: #f5f5f7;
+  text-decoration: none;
+}
+
+.product:hover {
+  color: #ffffff;
+}
+
+.productPhoto {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.productPhoto img {
+  transition: transform 0.6s var(--ease);
+}
+
+.product:hover .productPhoto img {
+  transform: scale(1.03);
+}
+
+.productName {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.95rem 1.15rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+/* Away from the desk */
+.beyond {
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+
+.beyond ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: clamp(1.25rem, 2.4vw, 2rem) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.nowCard {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+.beyond li {
+  padding: clamp(1.25rem, 2.2vw, 1.75rem);
+  border-radius: 1.5rem;
+  background: var(--card);
 }
 
-.nowCard:first-child {
-  grid-column: 1 / -1;
-}
-
-.nowCard:first-child .nowLine {
-  max-width: 44rem;
-}
-
-.nowRole {
+.beyond h3 {
   margin: 0;
-  color: var(--soft);
-  font-size: 0.98rem;
-  font-weight: 500;
-}
-
-.nowName {
-  margin: 0.35rem 0 0;
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-family: var(--sans);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
   font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.05em;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
 }
 
-.nowLine {
-  margin: 1rem 0 1.75rem;
+.beyond p {
+  margin: 0.55rem 0 0;
   color: var(--body);
-  font-size: 1.0625rem;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  font-size: 1.0313rem;
+  line-height: 1.45;
 }
 
-.nowCard .pill {
+.pill {
   margin-top: auto;
 }
 
@@ -422,6 +357,12 @@
   transform: scale(1.04);
 }
 
+.pillLight,
+.pillLight:hover {
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
 .pillSoft {
   background: var(--card);
   color: var(--text);
@@ -434,6 +375,8 @@
 
 /* Record dropdown */
 .record {
+  /* Clears the fixed buttons when a link lands here. */
+  scroll-margin-top: 5rem;
   margin-top: clamp(2rem, 4vw, 3rem);
   border-radius: 1.75rem;
   background: var(--card);
@@ -561,7 +504,6 @@
 /* End */
 .end {
   padding-top: clamp(3.5rem, 8vw, 6.5rem);
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
   text-align: center;
 }
 
@@ -597,17 +539,6 @@
   }
 }
 
-@media (max-width: 900px) {
-  .chapter {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .year {
-    position: static;
-  }
-}
-
 @media (max-width: 800px) {
   .intro {
     grid-template-columns: 1fr;
@@ -618,39 +549,38 @@
     aspect-ratio: 4 / 5;
   }
 
-  .facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
+  .chapters,
+  .beyond ul,
+  .products {
+    gap: 0.75rem;
   }
 
-  .facts li {
-    min-height: 7.5rem;
-    padding: 1.1rem;
+  .chapter,
+  .beyond ul,
+  .products {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .facts li:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+  .chapter,
+  .building {
+    border-radius: 1.4rem;
   }
 
-  .factValue {
-    font-size: clamp(1.9rem, 8vw, 2.4rem);
+  .chapterPhoto {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
   }
 
-  .media {
-    flex-direction: column;
+  .chapter:nth-child(even) .chapterPhoto {
+    order: 0;
   }
 
-  .figure {
-    flex: none;
-    width: 100%;
+  .chapterText {
+    padding: 1.4rem 1.25rem 1.5rem;
   }
 
-  .now {
-    grid-template-columns: 1fr;
-  }
-
-  .workStats {
-    grid-template-columns: 1fr;
+  .building {
+    padding: 1.6rem 1.25rem 1.25rem;
   }
 
   .role {
@@ -673,7 +603,7 @@
   }
 
   .pill,
-  .workPill,
+  .productPhoto img,
   .recordSummary i::before,
   .recordSummary i::after {
     transition: none;

@@ -7,12 +7,12 @@ import styles from "./links.module.css";
 export const metadata: Metadata = {
   title: "Links",
   description:
-    "Navid Rashid: WhatsApp, Driven Properties and YouTube.",
+    "Navid Rashid: WhatsApp, YouTube and the full website.",
   alternates: { canonical: "/links" },
   openGraph: {
     title: "Navid Rashid: links",
     description:
-      "WhatsApp, Driven Properties and YouTube, all in one place.",
+      "WhatsApp, YouTube and the full website, all in one place.",
     url: `${site.url}/links`,
   },
 };

@@ -203,9 +203,9 @@ export const home = {
             location: "Dubai, UAE",
             period: "Sep 2025 — Jul 2026",
             badge: "",
-            logo: "/images/logos/jw-marriott.avif",
+            logo: "/images/logos/jw-marriott-mark.webp",
             summary:
-              "Leading the historic debut of the first JW Marriott-branded private residences on Dubai Islands for CG Developers — a flagship development with AED 400M gross development value. Built and scaled a best-in-class sales team from the ground up, driving strategy across luxury pricing, pipeline, and broker engagement, and running ownership meetings, investor presentations, and launch activations.",
+              "Led the historic debut of the first JW Marriott-branded private residences on Dubai Islands for CG Developers — a flagship development with AED 400M gross development value. Built and scaled a best-in-class sales team from the ground up, driving strategy across luxury pricing, pipeline, and broker engagement, and running ownership meetings, investor presentations, and launch activations.",
           },
           {
             company: "MG Properties",
@@ -227,7 +227,7 @@ export const home = {
             badge: "",
             logo: "/images/logos/ferrow.png",
             summary:
-              "Led sales operations for the agency, brokering over $100M in transactions and closing the largest deal of my career at $25M USD. Served as lead representative on the 8188 development, managed team performance, and drove client acquisition, negotiations, and developer relationships.",
+              "Led sales operations for the agency, brokering over $100M USD in transactions and closing the largest deal of my career at $25M USD. Served as lead representative on the 8188 development, managed team performance, and drove client acquisition, negotiations, and developer relationships.",
           },
           {
             company: "Armour Heights Developments",
@@ -239,7 +239,7 @@ export const home = {
             badge: "",
             logo: "/images/logos/armour-heights.jpeg",
             summary:
-              "Closed out the Hills on Bayview townhome development — 100+ units and $125M+ in sales. Ran in-house sales operations including broker relations and client consultations, coordinating with development teams from the developer side.",
+              "Closed out the Hills on Bayview townhome development — 100+ units and $125M+ USD in sales. Ran in-house sales operations including broker relations and client consultations, coordinating with development teams from the developer side.",
           },
           {
             company: "8188 Yonge by Constantine",
@@ -251,7 +251,7 @@ export const home = {
             badge: "",
             logo: "/images/logos/8188.jpeg",
             summary:
-              "Retained by the developer to lead sales for 8188 Yonge. Personally brokered 25+ units — clearing over 10% of the building alone — while orchestrating an external broker network that carried the project to 75% sold within 120 days.",
+              "Retained by the developer to lead sales for 8188 Yonge. Personally brokered 25+ units — clearing over 10% of the building alone — while orchestrating an external broker network that carried the project to 90% sold within 120 days.",
           },
           {
             company: "Homelife Bayview Realty Inc.",
@@ -262,7 +262,7 @@ export const home = {
             badge: "",
             logo: "/images/logos/homelife.jpeg",
             summary:
-              "Brokered $40M+ across resale and off-plan. Managed client portfolios from first consultation to close — market analysis, valuations, negotiations, and coordination with legal teams, lenders, and trades.",
+              "Brokered $40M+ USD across resale and off-plan. Managed client portfolios from first consultation to close — market analysis, valuations, negotiations, and coordination with legal teams, lenders, and trades.",
           },
           {
             company: "Cloud Realty, Inc.",
@@ -273,7 +273,7 @@ export const home = {
             badge: "",
             logo: "/images/logos/cloud-realty.jpeg",
             summary:
-              "Specialized in off-plan and pre-construction across the GTA on a dedicated development team. Closed $20M in my first year through cold calling, lead generation, and digital marketing.",
+              "Specialized in off-plan and pre-construction across the GTA on a dedicated development team. Closed $20M USD in my first year through cold calling, lead generation, and digital marketing.",
           },
         ],
       },
@@ -312,7 +312,7 @@ export const home = {
             badge: "exited",
             logo: "/images/logos/vvs-vapes.png",
             summary:
-              "Founded and scaled Toronto's most intentional vape destination — retail meets café, built as a brand incubator. Partnered with labs to launch 30 proprietary brands, then exited after two years of rapid growth.",
+              "Founded and scaled Toronto's most intentional vape destination — retail meets café, built as a brand incubator. Partnered with labs to launch 30 proprietary brands, then sold it after one year of rapid growth.",
           },
         ],
       },
@@ -373,7 +373,7 @@ export const home = {
     title: "VVS Vapes",
     paragraphs: [
       "I founded VVS Vapes at 21 — Toronto's most intentional vape destination, where retail met café and the floor doubled as a brand incubator. Partnering with labs, we launched 30 proprietary brands with custom formulations, owning the work from identity through production.",
-      "The point wasn't only to open a store. It was to prove I could build a brand end to end — design meeting execution. After two years of rapid growth, I exited as the market shifted.",
+      "The point wasn't only to open a store. It was to prove I could build a brand end to end — design meeting execution. After one year of rapid growth, I exited as the market shifted.",
     ],
     images: [
       {

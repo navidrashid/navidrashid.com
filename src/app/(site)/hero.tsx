@@ -1,38 +1,32 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { home } from "@/content/home";
 import { MapleSeal } from "@/components/ui/maple-seal";
-import { Burj, Skyline } from "./skyline";
+import { Dubai, Skyline, Toronto } from "./skyline";
 import styles from "./hero.module.css";
 
 type HeroProps = {
-  /** The first line is the default; the rest rotate in. */
-  lines: readonly string[];
+  /** What I do. `suit` and `shirt` are the parts of it that light up with each outfit. */
+  line: string;
+  suit: string;
+  shirt: string;
+  place: string;
 };
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
-export function Hero({ lines }: HeroProps) {
+export function Hero({ line, suit, shirt, place }: HeroProps) {
   const { hero } = home;
   const heroRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
   const [firstName, ...rest] = hero.name.split(" ");
   const lastName = rest.join(" ");
 
-  // Rotating subtitle. The default line dwells longest.
-  useEffect(() => {
-    if (lines.length < 2) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const timer = window.setTimeout(
-      () => setIndex((current) => (current + 1) % lines.length),
-      index === 0 ? 5200 : 3000,
-    );
-    return () => window.clearTimeout(timer);
-  }, [index, lines.length]);
+  // The line, cut where each role starts and ends, so a role can light up on its own.
+  const parts = line.split(new RegExp(`(${suit}|${shirt})`));
 
   useEffect(() => {
     const heroEl = heroRef.current;
@@ -43,6 +37,8 @@ export function Hero({ lines }: HeroProps) {
     const mobile = window.matchMedia("(max-width: 900px)");
     let frame = 0;
 
+    const wear = (suited: boolean) => heroEl.toggleAttribute("data-suit", suited);
+
     // --p: 0 at the top of the hero, 1 when the sticky stage lets go.
     const onScroll = () => {
       cancelAnimationFrame(frame);
@@ -51,10 +47,9 @@ export function Hero({ lines }: HeroProps) {
         const scrollable = Math.max(heroEl.offsetHeight - window.innerHeight, 1);
         const progress = reduced ? 0 : clamp(-rect.top / scrollable);
         heroEl.style.setProperty("--p", progress.toFixed(4));
-        media.style.setProperty(
-          "--swap",
-          mobile.matches && !reduced ? progress.toFixed(4) : "0",
-        );
+        const swap = mobile.matches && !reduced ? progress : 0;
+        media.style.setProperty("--swap", swap.toFixed(4));
+        if (mobile.matches) wear(swap > 0.5);
       });
     };
 
@@ -64,21 +59,63 @@ export function Hero({ lines }: HeroProps) {
       media.style.setProperty("--mx", `${((event.clientX - rect.left) / rect.width) * 100}%`);
       media.style.setProperty("--my", `${((event.clientY - rect.top) / rect.height) * 100}%`);
     };
-    const onEnter = () => {
-      if (!mobile.matches) media.style.setProperty("--reveal", "1");
+    const reveal = (on: boolean) => {
+      media.style.setProperty("--reveal", on ? "1" : "0");
+      wear(on);
     };
-    const onLeave = () => media.style.setProperty("--reveal", "0");
+    let touched = false;
+    const onEnter = () => {
+      touched = true;
+      if (!mobile.matches) reveal(true);
+    };
+    const onLeave = () => {
+      if (!mobile.matches) reveal(false);
+    };
+
+    // Once, a moment after the page opens, the suit shows itself, so people find out it's there.
+    let hideHint = 0;
+    const hint = window.setTimeout(() => {
+      if (touched || reduced || mobile.matches || window.scrollY > 40 || document.hidden) return;
+      reveal(true);
+      hideHint = window.setTimeout(() => {
+        if (!touched) reveal(false);
+      }, 1300);
+    }, 2200);
+
+    // Depth: each layer leans away from the mouse by its own amount, easing into place.
+    const aim = { x: 0, y: 0 };
+    const at = { x: 0, y: 0 };
+    let drift = 0;
+    const ease = () => {
+      at.x += (aim.x - at.x) * 0.07;
+      at.y += (aim.y - at.y) * 0.07;
+      heroEl.style.setProperty("--tx", at.x.toFixed(4));
+      heroEl.style.setProperty("--ty", at.y.toFixed(4));
+      drift =
+        Math.abs(aim.x - at.x) + Math.abs(aim.y - at.y) > 0.002 ? requestAnimationFrame(ease) : 0;
+    };
+    const onDrift = (event: PointerEvent) => {
+      if (reduced || mobile.matches || event.pointerType !== "mouse") return;
+      aim.x = (event.clientX / window.innerWidth) * 2 - 1;
+      aim.y = (event.clientY / window.innerHeight) * 2 - 1;
+      if (!drift) drift = requestAnimationFrame(ease);
+    };
 
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     mobile.addEventListener("change", onScroll);
+    heroEl.addEventListener("pointermove", onDrift);
     media.addEventListener("pointermove", onMove);
     media.addEventListener("pointerenter", onEnter);
     media.addEventListener("pointerleave", onLeave);
 
     return () => {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(drift);
+      window.clearTimeout(hint);
+      window.clearTimeout(hideHint);
+      heroEl.removeEventListener("pointermove", onDrift);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       mobile.removeEventListener("change", onScroll);
@@ -97,9 +134,10 @@ export function Hero({ lines }: HeroProps) {
       <div className={styles.stage}>
         <div className={styles.city} aria-hidden>
           <div className={styles.sky}>
+            <div className={styles.sun} />
             <Skyline layer="far" className={styles.far} />
-            <Skyline layer="near" className={styles.near} />
-            <Burj className={styles.burj} />
+            <Toronto className={`${styles.metro} ${styles.toronto}`} />
+            <Dubai className={`${styles.metro} ${styles.dubai}`} />
           </div>
         </div>
 
@@ -136,21 +174,27 @@ export function Hero({ lines }: HeroProps) {
               <span className={styles.flag}>
                 <MapleSeal />
               </span>
-              <span className={styles.rotor} aria-label={lines[0]}>
-                {lines.map((line, position) => (
-                  <span
-                    key={line}
-                    className={position === index ? styles.on : undefined}
-                    aria-hidden
-                  >
-                    {line}
-                  </span>
-                ))}
+              <span>
+                <span className={styles.line}>
+                  {parts.map((part) =>
+                    part === suit ? (
+                      <span key={part} className={styles.suitRole}>
+                        {part}
+                      </span>
+                    ) : (
+                      <span key={part} className={styles.shirtRole}>
+                        {part}
+                      </span>
+                    ),
+                  )}
+                </span>
+                <span className={styles.place}>{place}</span>
               </span>
             </p>
-            <p className={styles.cue} aria-hidden>
-              Scroll <i />
-            </p>
+            <Link className={styles.cta} href="/work">
+              See my work
+              <span aria-hidden>→</span>
+            </Link>
           </div>
         </div>
       </div>

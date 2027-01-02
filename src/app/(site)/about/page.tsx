@@ -4,31 +4,22 @@ import Link from "next/link";
 import { home } from "@/content/home";
 import { site } from "@/content/site";
 import { PersonJsonLd } from "../person-jsonld";
+import { workPage } from "../work/content";
 import { aboutPage } from "./content";
+import { OpenRoles } from "./open-roles";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "The story of Navid Rashid: from selling at 16 to Toronto's top 2%, VVS Vapes, and luxury real estate in Dubai.",
+    "The story of Navid Rashid: from selling phones at 16 to leading property launches in Toronto and Dubai, and now building AI products.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About Navid Rashid",
     description:
-      "From selling at 16 to Toronto's top 2%, VVS Vapes, and luxury real estate in Dubai.",
+      "From selling phones at 16 to leading property launches in Toronto and Dubai, and now building AI products.",
     url: `${site.url}/about`,
   },
-};
-
-type Photo = { src: string; alt: string; width: number; height: number };
-
-const ratio = (photo: Photo) =>
-  Math.min(1.8, Math.max(0.6, photo.width / photo.height));
-
-const chunk = <T,>(items: readonly T[], size: number) => {
-  const rows: T[][] = [];
-  for (let i = 0; i < items.length; i += size) rows.push(items.slice(i, i + size));
-  return rows;
 };
 
 const whatsapp = (message: string) =>
@@ -42,7 +33,7 @@ const roles = [
     period: "2025 — Now",
     summary:
       "The UAE's dedicated off-plan portal, with every project on an immersive 3D map of Dubai.",
-    logo: "/images/logos/keybox.png",
+    logo: "/images/logos/website-logo.jpg",
   },
   {
     company: "Vessbook",
@@ -51,10 +42,11 @@ const roles = [
     period: "2026 — Now",
     summary:
       "Building a platform for how oil tankers get chartered, bringing owners, brokers and traders into one place.",
-    logo: "",
+    logo: "/images/logos/vessbook-whale.webp",
   },
   ...home.experience.groups.flatMap((group) =>
-    group.items.map((item) => ({
+    // Keybox is already first in the list, with its current details.
+    group.items.filter((item) => item.company !== "Keybox.ae").map((item) => ({
       company: item.company,
       role: item.role,
       location: item.location,
@@ -72,14 +64,20 @@ const channels = [
 ] as const;
 
 export default function RevampAboutPage() {
-  const { intro, chapters, developerSide, now, record } = aboutPage;
+  const { intro, chapters, building, beyond, record, close } = aboutPage;
+  const products = [
+    { slug: workPage.keybox.slug, name: "Keybox", image: workPage.keybox.card },
+    { slug: workPage.vessbook.slug, name: "Vessbook", image: workPage.vessbook.image },
+    { slug: workPage.paybill.slug, name: "Pay Bill", image: workPage.paybill.title },
+  ];
 
   return (
     <main className={`${styles.page} revamp-about`}>
       <PersonJsonLd />
+      <OpenRoles />
       <div className={`container ${styles.wide}`}>
         <section className={styles.intro} aria-labelledby="about-title">
-          <div className={styles.introCopy}>
+          <div>
             <p className={styles.kicker}>{intro.kicker}</p>
             <h1 id="about-title" className={styles.h1}>
               {intro.title} <span>{intro.subtitle}</span>
@@ -106,166 +104,139 @@ export default function RevampAboutPage() {
           </div>
         </section>
 
-        {chapters.map((chapter) => (
-          <section
-            key={chapter.id}
-            id={chapter.id}
-            className={styles.chapter}
-            aria-labelledby={`${chapter.id}-title`}
-          >
-            <p className={styles.year}>{chapter.year}</p>
-            <div className={styles.body}>
-              <h2 id={`${chapter.id}-title`} className={`${styles.title} ${styles.rise}`}>
-                {chapter.title} <span>{chapter.subtitle}</span>
-              </h2>
-              <div className={styles.prose}>
-                {chapter.paragraphs.map((paragraph) => (
-                  <p key={paragraph.slice(0, 30)} className={styles.rise}>
+        <div className={styles.chapters}>
+          {chapters.map((chapter) => (
+            <section
+              key={chapter.id}
+              id={chapter.id}
+              className={`${styles.chapter} ${styles.rise}`}
+              aria-labelledby={`${chapter.id}-title`}
+            >
+              <div className={styles.chapterPhoto}>
+                <Image
+                  src={chapter.image.src}
+                  alt={chapter.image.alt}
+                  fill
+                  sizes="(max-width: 800px) 92vw, 560px"
+                  className={styles.photo}
+                  style={{ objectPosition: chapter.image.position }}
+                />
+              </div>
+              <div className={styles.chapterText}>
+                <p className={styles.label}>{chapter.label}</p>
+                <h2 id={`${chapter.id}-title`} className={styles.title}>
+                  {chapter.title}
+                </h2>
+                {chapter.text.map((paragraph) => (
+                  <p key={paragraph.slice(0, 30)} className={styles.prose}>
                     {paragraph}
                   </p>
                 ))}
+                {"facts" in chapter ? (
+                  <ul className={styles.facts}>
+                    {chapter.facts.map((fact) => (
+                      <li key={fact.value}>
+                        <strong>{fact.value}</strong>
+                        <span>{fact.label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
+            </section>
+          ))}
 
-              {chapter.facts.length > 0 ? (
-                <ul className={styles.facts}>
-                  {chapter.facts.map((fact) => (
-                    <li key={fact.value} className={`${styles.card} ${styles.rise}`}>
-                      <p className={styles.factValue}>{fact.value}</p>
-                      <p className={styles.factLabel}>{fact.label}</p>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-
-              {chapter.photos.length > 0
-                ? chunk(chapter.photos, "row" in chapter ? chapter.row : 2).map(
-                    (row, rowIndex) => (
-                      <div key={rowIndex} className={styles.media}>
-                        {row.map((photo) => (
-                          <figure
-                            key={photo.src}
-                            className={`${styles.figure} ${styles.rise}`}
-                            style={
-                              {
-                                "--ratio": ratio(photo),
-                              } as React.CSSProperties
-                            }
-                          >
-                            <Image
-                              src={photo.src}
-                              alt={photo.alt}
-                              fill
-                              sizes="(max-width: 800px) 100vw, 50vw"
-                              className={styles.photo}
-                            />
-                          </figure>
-                        ))}
-                      </div>
-                    ),
-                  )
-                : null}
+          <section id="building" className={`${styles.building} ${styles.rise}`} aria-labelledby="building-title">
+            <div>
+              <p className={styles.label}>{building.label}</p>
+              <h2 id="building-title" className={styles.buildingTitle}>
+                {building.title} <span>{building.subtitle}</span>
+              </h2>
+              <p className={styles.prose}>{building.text}</p>
+              <Link className={`${styles.pill} ${styles.pillLight}`} href={building.cta.href}>
+                {building.cta.label}
+                <span aria-hidden>→</span>
+              </Link>
+            </div>
+            <div className={styles.products}>
+              {products.map((product) => (
+                <Link key={product.slug} href={`/work/${product.slug}`} className={styles.product}>
+                  <span className={styles.productPhoto}>
+                    <Image
+                      src={product.image.src}
+                      alt={product.image.alt}
+                      fill
+                      sizes="(max-width: 800px) 92vw, 380px"
+                      className={styles.photo}
+                    />
+                  </span>
+                  <span className={styles.productName}>
+                    {product.name}
+                    <span aria-hidden>→</span>
+                  </span>
+                </Link>
+              ))}
             </div>
           </section>
-        ))}
+        </div>
 
-        <section id="developer-side" className={styles.work} aria-labelledby="work-title">
-          <div className={`${styles.workCard} ${styles.rise}`}>
-            <p className={styles.workKicker}>{developerSide.kicker}</p>
-            <h2 id="work-title" className={styles.workTitle}>
-              {developerSide.title} <span>{developerSide.subtitle}</span>
-            </h2>
-            <p className={styles.workLead}>{developerSide.lead}</p>
-            <ul className={styles.workStats}>
-              {developerSide.stats.map((stat) => (
-                <li key={stat.value}>
-                  <p className={styles.workValue}>{stat.value}</p>
-                  <p className={styles.workLabel}>{stat.label}</p>
-                </li>
-              ))}
-            </ul>
-            <Link className={styles.workPill} href={developerSide.cta.href}>
-              {developerSide.cta.label}
-              <span aria-hidden>→</span>
-            </Link>
-          </div>
+        <section className={styles.beyond} aria-labelledby="beyond-title">
+          <h2 id="beyond-title" className={styles.title}>
+            {beyond.title}
+          </h2>
+          <ul>
+            {beyond.items.map((item) => (
+              <li key={item.title} className={styles.rise}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        <section
-          id="now"
-          className={styles.chapter}
-          aria-labelledby="now-title"
-        >
-          <p className={styles.year}>Now</p>
-          <div className={styles.body}>
-            <h2 id="now-title" className={`${styles.title} ${styles.rise}`}>
-              {now.title} <span>{now.subtitle}</span>
-            </h2>
-            <ul className={styles.now}>
-              {now.items.map((item) => (
-                <li key={item.name} className={`${styles.card} ${styles.nowCard} ${styles.rise}`}>
-                  <p className={styles.nowRole}>{item.role}</p>
-                  <p className={styles.nowName}>{item.name}</p>
-                  <p className={styles.nowLine}>{item.line}</p>
-                  {"cta" in item ? (
-                    <a
-                      className={styles.pill}
-                      href={item.cta.href}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {item.cta.label}
-                      <span aria-hidden>↗</span>
-                    </a>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-
-            <details className={`${styles.record} ${styles.rise}`}>
-              <summary className={styles.recordSummary}>
-                <span>
-                  {record.title} <span>{record.subtitle}</span>
+        <details id="roles" suppressHydrationWarning className={`${styles.record} ${styles.rise}`}>
+          <summary className={styles.recordSummary}>
+            <span>
+              {record.title} <span>{record.subtitle}</span>
+            </span>
+            <i aria-hidden />
+          </summary>
+          <ul className={styles.roles}>
+            {roles.map((role) => (
+              <li key={`${role.company}-${role.role}`} className={styles.role}>
+                <span className={styles.roleLogo}>
+                  {role.logo ? (
+                    <Image
+                      src={role.logo}
+                      alt=""
+                      width={72}
+                      height={72}
+                      className={styles.roleLogoImage}
+                    />
+                  ) : (
+                    <b aria-hidden>{role.company.slice(0, 1)}</b>
+                  )}
                 </span>
-                <i aria-hidden />
-              </summary>
-              <ul className={styles.roles}>
-                {roles.map((role) => (
-                  <li key={`${role.company}-${role.role}`} className={styles.role}>
-                    <span className={styles.roleLogo}>
-                      {role.logo ? (
-                        <Image
-                          src={role.logo}
-                          alt=""
-                          width={72}
-                          height={72}
-                          className={styles.roleLogoImage}
-                        />
-                      ) : (
-                        <b aria-hidden>{role.company.slice(0, 1)}</b>
-                      )}
-                    </span>
-                    <div className={styles.roleText}>
-                      <p className={styles.roleTitle}>{role.role}</p>
-                      <p className={styles.roleMeta}>
-                        {role.company}
-                        {role.location ? ` · ${role.location}` : ""}
-                      </p>
-                      <p className={styles.roleSummary}>{role.summary}</p>
-                    </div>
-                    <p className={styles.rolePeriod}>{role.period}</p>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          </div>
-        </section>
+                <div className={styles.roleText}>
+                  <p className={styles.roleTitle}>{role.role}</p>
+                  <p className={styles.roleMeta}>
+                    {role.company}
+                    {role.location ? ` · ${role.location}` : ""}
+                  </p>
+                  <p className={styles.roleSummary}>{role.summary}</p>
+                </div>
+                <p className={styles.rolePeriod}>{role.period}</p>
+              </li>
+            ))}
+          </ul>
+        </details>
 
         <section className={styles.end} aria-labelledby="end-title">
           <h2 id="end-title" className={styles.h1}>
-            Let&apos;s talk.
+            {close.title}
           </h2>
           <p className={styles.introLead}>
-            Property, a move or just a question. Reach me whichever way suits you.
+            {close.lead}
           </p>
           <div className={styles.endLinks}>
             <a

@@ -5,6 +5,7 @@ import { revamp } from "./content";
 import { Featured } from "./featured";
 import { Gallery } from "./gallery";
 import { Hero } from "./hero";
+import { WorkPreview } from "./work-preview";
 import { Youtube } from "./youtube";
 import { PersonJsonLd } from "./person-jsonld";
 import styles from "./revamp.module.css";
@@ -25,100 +26,21 @@ const channels = [
 ] as const;
 
 export default function RevampPage() {
-  const { about, gallery, keybox, vessbook, youtube, close } = revamp;
+  const { about, gallery, youtube, close } = revamp;
   const [lead, ...rest] = about.stats;
 
   return (
     <main className={`${styles.page} revamp-home`}>
       <PersonJsonLd />
       <div className={styles.ink}>
-        <Hero lines={revamp.hero.lines} />
+        <Hero line={revamp.hero.subtitle} suit={revamp.hero.suit} shirt={revamp.hero.shirt} place={revamp.hero.place} />
       </div>
 
       <div className={styles.light}>
         <Featured />
       </div>
 
-      <section
-        id={keybox.id}
-        className={`${styles.block} ${styles.keyBlock} ${styles.light}`}
-        aria-labelledby="keybox-title"
-      >
-        <div className={`container ${styles.wide}`}>
-          <div className={`${styles.card} ${styles.vess} ${styles.rise}`}>
-            <div className={styles.vessCopy}>
-              <p className={styles.kicker}>{keybox.kicker}</p>
-              <h2 id="keybox-title" className={styles.title}>
-                {keybox.title}
-              </h2>
-              <p className={styles.role}>
-                {keybox.role}
-                <span className={styles.tag}>{keybox.status}</span>
-              </p>
-              <p className={styles.lead}>{keybox.lead}</p>
-              <p className={styles.keyExplore}>{keybox.explore}</p>
-              <a
-                className={`${styles.pill} ${styles.vessPill}`}
-                href={keybox.site.href}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {keybox.site.label}
-                <span aria-hidden>↗</span>
-              </a>
-            </div>
-            <div className={styles.keyFrame}>
-              <Image
-                src={keybox.logo.src}
-                alt={keybox.logo.alt}
-                width={keybox.logo.width}
-                height={keybox.logo.height}
-                className={styles.keyLogo}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id={vessbook.id}
-        className={`${styles.block} ${styles.vessBlock} ${styles.light}`}
-        aria-labelledby="vessbook-title"
-      >
-        <div className={`container ${styles.wide}`}>
-          <div className={`${styles.card} ${styles.vess} ${styles.rise}`}>
-            <div className={styles.vessCopy}>
-              <p className={styles.kicker}>{vessbook.kicker}</p>
-              <h2 id="vessbook-title" className={styles.title}>
-                {vessbook.title}
-              </h2>
-              <p className={styles.role}>
-                {vessbook.role}
-                <span className={styles.tag}>{vessbook.status}</span>
-              </p>
-              <p className={styles.lead}>{vessbook.lead}</p>
-              <a
-                className={`${styles.pill} ${styles.vessPill}`}
-                href={vessbook.site.href}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {vessbook.site.label}
-                <span aria-hidden>↗</span>
-              </a>
-            </div>
-            <div className={styles.vessFrame}>
-              <Image
-                src={vessbook.logo.src}
-                alt={vessbook.logo.alt}
-                width={vessbook.logo.width}
-                height={vessbook.logo.height}
-                className={styles.vessLogo}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      <WorkPreview />
 
       <section
         id={about.id}
@@ -207,7 +129,6 @@ export default function RevampPage() {
         <div className={`container ${styles.wide}`}>
           <div className={`${styles.tube} ${styles.rise}`}>
             <div className={styles.tubeCopy}>
-              <p className={styles.badge}>{youtube.badge}</p>
               <h2 id="youtube-title" className={`${styles.title} ${styles.tubeTitle}`}>
                 {youtube.title} <span>{youtube.subtitle}</span>
               </h2>

@@ -7,6 +7,7 @@ import styles from "./nav.module.css";
 
 const pages = [
   { label: "Home", href: "/" },
+  { label: "Work", href: "/work" },
   { label: "About me", href: "/about" },
 ] as const;
 

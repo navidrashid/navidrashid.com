@@ -1,0 +1,555 @@
+.page {
+  --card: #f5f5f7;
+  --text: #1d1d1f;
+  /* Dark enough to read at small sizes on the grey cards. */
+  --soft: #6e6e73;
+  padding: clamp(5.5rem, 9vw, 7.5rem) 0 clamp(4rem, 9vw, 7rem);
+  background: #ffffff;
+  color: var(--text);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+.wide {
+  max-width: 76rem;
+}
+
+.project {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 2rem;
+  background: var(--card);
+}
+
+.meta {
+  margin: 0 0 0.75rem;
+  color: var(--soft);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.name {
+  margin: 0;
+  font-family: inherit;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+
+.headline {
+  max-width: 40rem;
+  margin: 1rem 0 0;
+  color: #424245;
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+}
+
+.role {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+
+.role span {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Photos in equal-height rows: each figure's width follows its ratio. */
+.media {
+  /* Every tile is the same size, in every project. */
+  --photo-h: clamp(16rem, 29vw, 26rem);
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.figure {
+  position: relative;
+  height: var(--photo-h);
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 1.25rem;
+  background: #e8e8ed;
+}
+
+.backdrop {
+  object-fit: cover;
+  filter: blur(28px) saturate(1.15) brightness(0.92);
+  transform: scale(1.3);
+}
+
+.photo {
+  object-fit: contain;
+}
+
+.content {
+  display: block;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.body > * {
+  min-width: 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat,
+.statValue {
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+.statLabel {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.95rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.did ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.didTitle {
+  margin: 0 0 0.75rem;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.did li {
+  padding-block: 0.7rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  color: #424245;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.nameBig {
+  margin: 0;
+  font-family: inherit;
+  font-size: clamp(3.2rem, 9vw, 7.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.nameBig + .headline {
+  margin-top: 1.5rem;
+}
+
+/* Screens */
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(0.75rem, 1.6vw, 1.25rem);
+  background: #e8e8ed;
+}
+
+.screens {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.onPhone {
+  display: none;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resultValue {
+  margin: 0 0 0.6rem;
+  font-size: clamp(2.8rem, 6.4vw, 5.25rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.problem {
+  max-width: 34rem;
+  margin: 0;
+  color: #424245;
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+}
+
+.problem + .pill {
+  margin-top: 1.75rem;
+}
+
+/* Highlights */
+.highlights,
+.outcome {
+  margin-top: clamp(2.75rem, 6vw, 4.5rem);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: inherit;
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.pictured,
+.written {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+/* Short tiles share each row evenly, however many there are. */
+.written {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.pictured + .written {
+  margin-top: 0.85rem;
+}
+
+.written .tile {
+  flex: 1 1 17rem;
+}
+
+/* Exactly four reads better as two rows of two. */
+@media (min-width: 801px) {
+  .written:has(> :nth-child(4):last-child) .tile {
+    flex-basis: 40%;
+  }
+}
+
+.tile {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 1.4rem;
+  background: #ffffff;
+}
+
+.tilePhoto {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e8e8ed;
+}
+
+.tileImage {
+  object-fit: cover;
+}
+
+.tilePhoto span {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+  color: #1d1d1f;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.tile h3 {
+  margin: 0;
+  padding: 1.4rem 1.5rem 0;
+  font-family: inherit;
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.tile p {
+  margin: 0;
+  padding: 0.55rem 1.5rem 1.5rem;
+  color: #424245;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+}
+
+.outcome > p {
+  max-width: 44rem;
+  margin: 0.9rem 0 0;
+  color: #424245;
+  font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.outcome .results {
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.wideShot {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+.content > .stats {
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+/* Ways in and out of a project page */
+.back {
+  display: inline-flex;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+  padding-block: 0.4rem;
+  color: var(--soft);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--text);
+}
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: 1rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 4vw, 3rem);
+  border-radius: 2rem;
+  background: #0a0a0b;
+  color: #f5f5f7;
+  text-decoration: none;
+}
+
+.next:hover {
+  color: #ffffff;
+}
+
+.nextLabel {
+  color: #a1a1a6;
+  font-size: 1.0625rem;
+}
+
+.nextName {
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+/* Pay Bill borrows the game's own colours */
+.game {
+  --soft: #fff1d6;
+  background: #c1121a;
+  color: #fff1d6;
+}
+
+.gameName {
+  margin: 0;
+  font-family: Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+  font-size: clamp(3.4rem, 10vw, 8.5rem);
+  /* Phones without Impact fall back to their heaviest sans, never a faked bold. */
+  font-weight: 900;
+  font-synthesis: none;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.gameName span {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0.3em;
+  padding: 0.16em 0.4em 0.18em;
+  background: #fff1d6;
+  color: #120c0a;
+  font-size: 0.44em;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  transform: rotate(-1.5deg);
+}
+
+.gameLine {
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.game .role span {
+  background: #120c0a;
+  color: #fff1d6;
+}
+
+.game .problem,
+.game .did li {
+  color: #fff1d6;
+}
+
+.game .did li {
+  border-top-color: rgba(255, 241, 214, 0.35);
+}
+
+.game .tile {
+  background: #a50d14;
+}
+
+.game .tile p,
+.game .outcome > p {
+  color: #fff1d6;
+}
+
+.slab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.6rem;
+  background: #120c0a;
+  color: #fff1d6;
+  box-shadow: 5px 5px 0 #fff1d6;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition:
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.slab:hover {
+  color: #fff1d6;
+  box-shadow: 2px 2px 0 #fff1d6;
+  transform: translate(3px, 3px);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition:
+    background-color 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.pill:hover {
+  background: #ffffff;
+  color: #000000;
+  transform: scale(1.04);
+}
+
+.pillDark {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+.pillDark:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+@media (max-width: 800px) {
+  .media {
+    grid-template-columns: 1fr;
+  }
+
+  .figure {
+    height: auto;
+    aspect-ratio: var(--ratio);
+  }
+
+  .backdrop {
+    display: none;
+  }
+
+  .photo {
+    object-fit: cover;
+  }
+
+  .pictured {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tile h3 {
+    padding: 1.15rem 1.2rem 0;
+  }
+
+  .tile p {
+    padding: 0.5rem 1.2rem 1.25rem;
+  }
+
+  .body {
+    grid-template-columns: 1fr;
+  }
+
+
+  .onWide {
+    display: none;
+  }
+
+  .onPhone {
+    display: block;
+  }
+
+
+  .results {
+    grid-template-columns: 1fr;
+  }
+
+  .slab {
+    transition: none;
+  }
+}

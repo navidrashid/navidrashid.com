@@ -3,10 +3,12 @@ import type { NextConfig } from "next";
 /**
  * Old site URLs mapped to their new home, so links from other sites and search
  * results keep working after the cutover. Add one line per old URL.
- * The old Wix site was a single landing page, so there is nothing to redirect.
+ * The old Wix site was a single landing page, so only pages renamed since then are listed.
  *   { source: "/old-path", destination: "/about" }
  */
-const legacyRedirects: { source: string; destination: string }[] = [];
+const legacyRedirects: { source: string; destination: string }[] = [
+  { source: "/developers", destination: "/work" },
+];
 
 const nextConfig: NextConfig = {
   async redirects() {
