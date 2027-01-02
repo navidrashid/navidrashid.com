@@ -201,7 +201,7 @@ export const workPage = {
           { name: "TypeScript", icon: "typescript" },
           { name: "SQL" },
           { name: "PostgreSQL", icon: "postgresql" },
-          { name: "Redis", icon: "redis" },
+          { name: "Google Analytics", icon: "google-analytics" },
         ],
       },
       {
@@ -211,7 +211,7 @@ export const workPage = {
           { name: "AWS", icon: "aws" },
           { name: "Cloudflare", icon: "cloudflare" },
           { name: "Vercel", icon: "vercel" },
-          { name: "Docker", icon: "docker" },
+          { name: "AWS Amplify", icon: "aws-amplify" },
           { name: "GitHub", icon: "github" },
         ],
       },
